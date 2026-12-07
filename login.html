@@ -14,11 +14,44 @@
 body{margin:0;background:#F8F2EC}
 a{color:#6E2232}a:hover{color:#3A2824}
 button{font-family:inherit;cursor:pointer}
+@keyframes lp-load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes ss-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion: reduce){svg{animation:none !important}}
 </style>
 </helmet>
-<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F8F2EC; color: #3A2824; font-family: 'Asap Condensed', 'Arial Narrow', sans-serif; font-size: 16px; line-height: 1.45">
+<div style="position: relative; min-height: 100vh; display: flex; flex-wrap: wrap; background: #F8F2EC; color: #3A2824; font-family: 'Asap Condensed', 'Arial Narrow', sans-serif; font-size: 16px; line-height: 1.45">
+  <sc-if value="{{showOverlay}}" hint-placeholder-val="{{false}}">
+    <div role="status" aria-live="polite" style="position: absolute; inset: 0; z-index: 10; background: #F8F2EC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center">
+      <svg aria-hidden="true" width="104" height="104" viewBox="0 0 48 48" style="display: block; animation: ss-bob 1.1s ease-in-out infinite">
+      <defs><clipPath id="lg-clip2"><circle cx="24" cy="24" r="24"></circle></clipPath></defs>
+      <g clip-path="url(#lg-clip2)">
+          <path d="M0 24a24 24 0 1 0 48 0a24 24 0 1 0 -48 0Z" fill="#F2E1E3" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M19 8.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z" fill="#23201F" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M6 50 C8 37 40 37 42 50 Z" fill="#2F2523" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M19 38.5 L24 45 L29 38.5 Z" fill="#FFFFFF" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M22.5 31h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1 -1.5 1.5h-3a1.5 1.5 0 0 1 -1.5 -1.5v-3a1.5 1.5 0 0 1 1.5 -1.5Z" fill="#F1CBB0" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M22.5 31h3a1.5 1.5 0 0 1 1.5 1.5v0a1.5 1.5 0 0 1 -1.5 1.5h-3a1.5 1.5 0 0 1 -1.5 -1.5v0a1.5 1.5 0 0 1 1.5 -1.5Z" fill="#000000" stroke="none" stroke-width="0" opacity="0.12" stroke-linecap="round"></path>
+          <path d="M13 23a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z" fill="#F1CBB0" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M13 23 C12.5 11.5 35.5 11.5 35 23 C33 17 26 15.5 24 15.5 C21 15.5 15 17 13 23 Z" fill="#23201F" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M18.3 24a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z" fill="#23201F" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M26.7 24a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z" fill="#23201F" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M15 27.2a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z" fill="#E59A93" stroke="none" stroke-width="0" opacity="0.7" stroke-linecap="round"></path>
+          <path d="M29 27.2a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z" fill="#E59A93" stroke="none" stroke-width="0" opacity="0.7" stroke-linecap="round"></path>
+          <path d="M21 28 Q24 31 27 28" fill="none" stroke="#6E2232" stroke-width="1.6" opacity="1" stroke-linecap="round"></path>
+          <path d="M11.5 23 C11.5 8.5 36.5 8.5 36.5 23" fill="none" stroke="#6E2232" stroke-width="2" opacity="1" stroke-linecap="round"></path>
+          <path d="M11.7 20.5h0.09999999999999964a2.2 2.2 0 0 1 2.2 2.2v2.5999999999999996a2.2 2.2 0 0 1 -2.2 2.2h-0.09999999999999964a2.2 2.2 0 0 1 -2.2 -2.2v-2.5999999999999996a2.2 2.2 0 0 1 2.2 -2.2Z" fill="#6E2232" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M36.2 20.5h0.09999999999999964a2.2 2.2 0 0 1 2.2 2.2v2.5999999999999996a2.2 2.2 0 0 1 -2.2 2.2h-0.09999999999999964a2.2 2.2 0 0 1 -2.2 -2.2v-2.5999999999999996a2.2 2.2 0 0 1 2.2 -2.2Z" fill="#6E2232" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+          <path d="M12 27 Q13.5 32.5 19.5 31.5" fill="none" stroke="#6E2232" stroke-width="1.6" opacity="1" stroke-linecap="round"></path>
+          <path d="M18.6 31.4a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z" fill="#6E2232" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"></path>
+      </g>
+    </svg>
+      <span style="font-family: Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; font-size: 34px">{{overlayTitle}}</span>
+      <span style="font-size: 16px; color: #6B5750; font-style: italic">{{overlaySub}}</span>
+      <sc-if value="{{showNote}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 10px; max-width: 440px; background: #FFFCF9; border: 1px solid #E6D9CF; border-left: 4px solid #6E2232; border-radius: 12px; padding: 12px 16px; text-align: left"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #6E2232; color: #fff; display: flex; align-items: center; justify-content: center">✉</span><span style="font-size: 14px">{{noteText}}</span></div></sc-if>
+      <sc-if value="{{showBar}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="width: 220px; height: 6px; border-radius: 99px; background: #E6D9CF; overflow: hidden"><span style="display: block; height: 100%; border-radius: 99px; background: #6E2232; transform-origin: left; animation: lp-load 2.6s ease-out both"></span></span></sc-if>
+      <sc-if value="{{showDone}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 460px"><span style="font-size: 14px; color: #5A4741">This board is the login design only. On the live site you'd now be on Personalize. To QA the full flow, use the <strong>Main</strong> board: it has the working sign-up, welcome screen and hub.</span><button type="button" onClick="{{resetDemo}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #3A2824; color: #FFFCF9; font-weight: 700">Back to the form</button></div></sc-if>
+    </div>
+  </sc-if>
   <section style="flex: 1 1 420px; min-width: 0; background: #F2E1E3; padding: 56px 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 22px">
     <svg role="img" aria-label="Second Seat mascot" width="150" height="150" viewBox="0 0 48 48" style="display: block; animation: ss-bob 1.6s ease-in-out infinite">
       <defs><clipPath id="lg-clip"><circle cx="24" cy="24" r="24"></circle></clipPath></defs>
@@ -44,7 +77,7 @@ button{font-family:inherit;cursor:pointer}
       </g>
     </svg>
     <h1 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; font-size: 64px; line-height: .95">Second Seat</h1>
-    <p style="margin: 0; font-size: 22px; font-style: italic; color: #5A4741; max-width: 460px">The home base for VAs with clients across time zones.</p>
+    <p style="margin: 0; font-size: 22px; font-style: italic; color: #5A4741; max-width: 460px">The home base for remote pros with clients around the world.</p>
     <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 460px">
       <li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #6E2232; color: #FFFCF9; display: flex; align-items: center; justify-content: center; font-weight: 700">1</span><span><strong>One desk per client.</strong> Tasks, rules, logins and SOPs, never mixed up.</span></li>
       <li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #6E2232; color: #FFFCF9; display: flex; align-items: center; justify-content: center; font-weight: 700">2</span><span><strong>Every time zone, sorted.</strong> Your shifts shown in your clients’ time.</span></li>
@@ -69,7 +102,9 @@ button{font-family:inherit;cursor:pointer}
           <div style="display: flex; justify-content: space-between; align-items: baseline"><label for="lp-pw" style="font-weight: 600; font-size: 13px">Password</label><sc-if value="{{isLogin}}" hint-placeholder-val="{{true}}"><a href="#forgot" style="font-size: 13px">Forgot password?</a></sc-if></div>
           <input id="lp-pw" type="password" autocomplete="current-password" placeholder="At least 8 characters" style="min-height: 48px; padding: 0 14px; border: 1px solid #D8C7BB; border-radius: 12px; background: #FFFCF9; color: #3A2824; font: inherit; font-size: 15px; box-sizing: border-box; width: 100%">
         </div>
+        <sc-if value="{{isSignup}}" hint-placeholder-val="{{false}}"><span style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: #5A4741; background: #F1E9E2; border-radius: 10px; padding: 10px 12px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>We’ll email you a welcome note. Your password is never sent by email; if you forget it, use “Forgot password?” to set a new one.</span></span></sc-if>
         <sc-if value="{{isLogin}}" hint-placeholder-val="{{true}}"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #6E2232">Keep me logged in</label></sc-if>
+        <sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 14px; color: #6E2232; font-weight: 600">{{err}}</span></sc-if>
         <button type="submit" style="min-height: 52px; border-radius: 12px; border: 0; background: #3A2824; color: #FFFCF9; font-weight: 700; font-size: 17px">{{cta}}</button>
       </form>
       <div style="display: flex; align-items: center; gap: 12px; color: #6B5750; font-size: 13px"><span style="flex: 1; height: 1px; background: #E6D9CF"></span>or<span style="flex: 1; height: 1px; background: #E6D9CF"></span></div>
@@ -81,14 +116,33 @@ button{font-family:inherit;cursor:pointer}
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
 class Component extends DCLogic {
-  constructor(...args) { super(...args); this.state = { mode: "login" }; }
+  constructor(...args) { super(...args); this.state = { mode: "login", stage: "", err: "", name: "", email: "" }; }
+  submit(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const val = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
+    const signup = this.state.mode === "signup", name = val("lp-name"), email = val("lp-email"), pw = val("lp-pw");
+    if (signup && !name) return this.setState({ err: "Add your name." });
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return this.setState({ err: "Enter a valid email." });
+    if (pw.length < 8) return this.setState({ err: "Password needs at least 8 characters." });
+    clearTimeout(this.t1);
+    this.setState({ err: "", stage: "loading", name: name, email: email });
+    this.t1 = setTimeout(() => this.setState({ stage: "done" }), 2800);
+  }
+  componentWillUnmount() { clearTimeout(this.t1); }
   renderVals() {
     const signup = this.state.mode === "signup";
     return {
       isSignup: signup, isLogin: !signup, signupSel: signup ? "true" : "false", loginSel: signup ? "false" : "true",
       signupBg: signup ? "#3A2824" : "transparent", signupFg: signup ? "#FFFCF9" : "#3A2824", loginBg: signup ? "transparent" : "#3A2824", loginFg: signup ? "#3A2824" : "#FFFCF9",
       toSignup: () => this.setState({ mode: "signup" }), toLogin: () => this.setState({ mode: "login" }),
-      cta: signup ? "Create my hub" : "Log in", noSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      cta: signup ? "Create my hub" : "Log in", noSubmit: (e) => this.submit(e),
+      hasErr: !!this.state.err, err: this.state.err,
+      showOverlay: !!this.state.stage, showBar: this.state.stage === "loading", showDone: this.state.stage === "done",
+      overlayEmoji: this.state.stage === "done" ? "🎉" : "👋",
+      overlayTitle: signup ? "Welcome" + (this.state.name ? ", " + this.state.name.split(" ")[0] : "") + "!" : "Welcome back!",
+      overlaySub: this.state.stage === "done" ? (signup ? "Your hub is ready." : "You're logged in.") : (signup ? "Setting up your hub…" : "Opening your desks…"),
+      showNote: signup, noteText: "Account created. We've sent a welcome note to " + this.state.email + ".",
+      resetDemo: () => this.setState({ stage: "" }),
       footer: signup ? "By creating an account you agree to the Terms and Privacy Policy." : "New here? Switch to Create account to start free."
     };
   }
