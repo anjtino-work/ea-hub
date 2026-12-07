@@ -266,6 +266,12 @@ button:focus-visible{outline:2px solid var(--ink, #3A2824);outline-offset:2px}
 
     <section style="flex: 1 1 340px; background: var(--card, #FFFCF9); border: 1px solid var(--line, #E6D9CF); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px">
       <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 8px; background: var(--soft, #F1E9E2); border-radius: 12px; padding: 12px 14px; margin-bottom: 4px">
+          <div style="display: flex; align-items: center; gap: 8px"><strong style="flex: 1">My to-dos</strong><span style="font-size: 12px; color: var(--muted2, #6B5750)">{{mdDay.count}}</span></div>
+          <sc-for list="{{mdDay.items}}" as="mi" hint-placeholder-count="3"><label style="display: flex; align-items: center; gap: 8px; font-size: 14px"><input type="checkbox" onChange="{{mi.toggle}}" style="width: 18px; height: 18px; accent-color: var(--accent, #6E2232)"><span style="flex: 1">{{mi.title}}</span><span style="font-size: 11px; color: {{mi.dueFg}}; font-weight: 600">{{mi.due}}</span></label></sc-for>
+          <sc-if value="{{mdDay.empty}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: var(--muted2, #6B5750)">Nothing personal on your list.</span></sc-if>
+          <button onClick="{{mdDay.open}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line2, #D8C7BB); background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font-size: 13px; font-weight: 700">Open my desk</button>
+        </div>
         <h2 style="margin: 0; font-family: var(--fd, Anton, Impact, sans-serif); font-weight: var(--fdw, 400); text-transform: uppercase; letter-spacing: .02em; font-size: 20px">Today’s shifts</h2>
         <sc-for list="{{shifts}}" as="sh" hint-placeholder-count="3">
           <div style="display: flex; align-items: center; gap: 10px">
@@ -866,6 +872,78 @@ button:focus-visible{outline:2px solid var(--ink, #3A2824);outline-offset:2px}
     </div>
   </div>
   </sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{isMine}}" hint-placeholder-val="{{false}}">
+<main style="padding: 20px 28px 48px; max-width: 1440px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+  <section style="background: var(--card, #FFFCF9); border: 1px solid var(--line, #E6D9CF); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div>
+        <span style="font-size: 11px; font-weight: 700; font-family: Montserrat, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted, #5A4741)">Just for you · not tied to a client</span>
+        <h2 style="margin: 2px 0 0; font-family: var(--fd, Anton, Impact, sans-serif); font-weight: var(--fdw, 400); text-transform: uppercase; letter-spacing: .02em; font-size: 28px">My desk</h2>
+      </div>
+      <span style="font-size: 14px; color: var(--muted2, #6B5750)">{{md.summary}}</span>
+    </div>
+    <form onSubmit="{{md.add}}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 4px; flex: 3 1 260px"><label for="md-t" style="font-weight: 600; font-size: 13px">New to-do</label><input id="md-t" value="{{md.f.title}}" onChange="{{md.on.title}}" placeholder="e.g. Renew my VA certificate, update my rates, book dentist" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; box-sizing: border-box; width: 100%"></div>
+      <sc-if value="{{md.opts}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 170px"><label for="md-d" style="font-weight: 600; font-size: 13px">Due (optional)</label><input id="md-d" type="date" value="{{md.f.due}}" onChange="{{md.on.due}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; box-sizing: border-box; width: 100%"></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 120px"><label for="md-p" style="font-weight: 600; font-size: 13px">Priority</label><x-select id="md-p" value="{{md.f.pri}}" onChange="{{md.on.pri}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; box-sizing: border-box; width: 100%"><option value="High">High</option><option value="Med">Med</option><option value="Low">Low</option></x-select></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 160px"><label for="md-c" style="font-weight: 600; font-size: 13px">Tag (optional)</label><input id="md-c" value="{{md.f.tag}}" onChange="{{md.on.tag}}" placeholder="e.g. Admin, Learning, Home" list="md-tags" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; box-sizing: border-box; width: 100%"><datalist id="md-tags"><option value="Admin"></option><option value="Business"></option><option value="Learning"></option><option value="Health"></option><option value="Home"></option></datalist></div>
+      </sc-if>
+      <button type="submit" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: var(--ink, #3A2824); color: var(--card, #FFFCF9); font-weight: 700">Add</button>
+      <sc-if value="{{md.optsClosed}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{md.showOpts}}" style="min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: var(--muted, #5A4741); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer">+ Due date, priority &amp; tag</button></sc-if>
+    </form>
+    <sc-if value="{{md.hasErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="color: var(--accent, #6E2232); font-weight: 600">{{md.err}}</span></sc-if>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <section aria-label="My to-dos" style="flex: 999 1 640px; min-width: 0; background: var(--card, #FFFCF9); border: 1px solid var(--line, #E6D9CF); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+      <div style="overflow-x: auto"><div style="display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 14px; align-items: start">
+        <sc-for list="{{md.cols}}" as="col" hint-placeholder-count="3">
+          <div style="background: var(--soft, #F1E9E2); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 240px">
+            <div style="display: flex; align-items: center; gap: 8px"><strong style="flex: 1; font-size: 15px">{{col.label}}</strong><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--card, #FFFCF9)">{{col.count}}</span>
+              <sc-if value="{{col.canClear}}" hint-placeholder-val="{{false}}"><button onClick="{{md.clearDone}}" style="min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line2, #D8C7BB); background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font-size: 12px; font-weight: 600">Clear</button></sc-if></div>
+            <sc-for list="{{col.items}}" as="it" hint-placeholder-count="3">
+              <div style="background: var(--card, #FFFCF9); border: 1px solid var(--line, #E6D9CF); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; gap: 8px; align-items: flex-start">
+                  <input type="checkbox" checked="{{it.done}}" onChange="{{it.toggle}}" aria-label="Done: {{it.title}}" style="width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--accent, #6E2232); cursor: pointer">
+                  <span style="flex: 1; font-weight: 600; font-size: 14px; line-height: 1.3; text-decoration: {{it.strike}}; color: {{it.fg}}">{{it.title}}</span>
+                  <button onClick="{{it.remove}}" aria-label="Delete: {{it.title}}" style="width: 28px; height: 28px; flex: none; border-radius: 8px; border: 0; background: transparent; color: var(--faint, #8A766D); font-size: 18px; cursor: pointer">×</button>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: var(--muted2, #6B5750)">
+                  <span style="font-weight: 700; padding: 1px 7px; border-radius: 999px; background: {{it.priBg}}; color: {{it.priFg}}">{{it.pri}}</span>
+                  <sc-if value="{{it.hasTag}}" hint-placeholder-val="{{false}}"><span style="font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--soft, #F1E9E2)">{{it.tag}}</span></sc-if>
+                  <span style="color: {{it.dueFg}}; font-weight: 600">{{it.due}}</span>
+                  <span style="flex: 1"></span>
+                  <sc-if value="{{it.canBack}}" hint-placeholder-val="{{false}}"><button onClick="{{it.back}}" aria-label="Move back" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line2, #D8C7BB); background: var(--card, #FFFCF9); color: var(--ink, #3A2824); cursor: pointer">‹</button></sc-if>
+                  <sc-if value="{{it.canFwd}}" hint-placeholder-val="{{false}}"><button onClick="{{it.fwd}}" aria-label="{{it.fwdLabel}}" title="{{it.fwdLabel}}" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line2, #D8C7BB); background: var(--card, #FFFCF9); color: var(--ink, #3A2824); cursor: pointer">›</button></sc-if>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{col.empty}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: var(--muted2, #6B5750); padding: 4px 2px">{{col.emptyText}}</span></sc-if>
+          </div>
+        </sc-for>
+      </div></div>
+    </section>
+
+    <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+      <section aria-label="This week’s goals" style="background: var(--card, #FFFCF9); border: 1px solid var(--line, #E6D9CF); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-family: var(--fd, Anton, Impact, sans-serif); font-weight: var(--fdw, 400); text-transform: uppercase; letter-spacing: .02em; font-size: 18px">This week’s goals</h2>
+        <sc-for list="{{md.goals}}" as="g" hint-placeholder-count="3">
+          <label style="display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px"><input type="checkbox" checked="{{g.done}}" onChange="{{g.toggle}}" style="width: 20px; height: 20px; accent-color: var(--accent, #6E2232)"><span style="flex: 1; text-decoration: {{g.strike}}">{{g.text}}</span><button type="button" onClick="{{g.remove}}" aria-label="Remove goal" style="width: 28px; height: 28px; border: 0; background: transparent; color: var(--faint, #8A766D); font-size: 18px; cursor: pointer">×</button></label>
+        </sc-for>
+        <sc-if value="{{md.noGoals}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; color: var(--muted2, #6B5750)">Up to 3 things you want to get done for yourself this week.</span></sc-if>
+        <form onSubmit="{{md.addGoal}}" style="display: flex; gap: 8px"><label for="md-g" style="position: absolute; width: 1px; height: 1px; overflow: hidden">New goal</label><input id="md-g" value="{{md.f.goal}}" onChange="{{md.on.goal}}" placeholder="e.g. Finish my Canva course" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; box-sizing: border-box; width: 100%; flex: 1"><button type="submit" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--accent, #6E2232); color: var(--card, #FFFCF9); font-weight: 700">Add</button></form>
+      </section>
+      <section aria-label="Notes to self" style="background: var(--card, #FFFCF9); border: 1px solid var(--line, #E6D9CF); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-family: var(--fd, Anton, Impact, sans-serif); font-weight: var(--fdw, 400); text-transform: uppercase; letter-spacing: .02em; font-size: 18px">Notes to self</h2><span style="font-size: 12px; color: var(--muted2, #6B5750)">Saves as you type</span></div>
+        <label for="md-n" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Notes to self</label>
+        <textarea id="md-n" value="{{md.notes}}" onChange="{{md.onNotes}}" placeholder="Ideas, reminders, things to bring up with clients, rate notes…" style="min-height: 220px; padding: 10px 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; resize: vertical"></textarea>
+      </section>
+    </div>
+  </div>
 </main>
 </sc-if>
 
@@ -1657,6 +1735,8 @@ const hashPw = (email, pw) => {
 
 const STORE = "secondseat.clients.v1";
 const PSTORE = "secondseat.personal.v1";
+const MSTORE = "secondseat.mydesk.v1";
+const MD0 = () => ({ tasks: [], goals: [], notes: "" });
 const FSTORE = "secondseat.files.v1";
 const PRSTORE = "secondseat.profile.v1";
 const DEFAULT_PROFILE = { name: "", headline: "Executive Assistant", location: "Philippines · Manila time (PHT)", email: "", linkedin: "",
@@ -1949,7 +2029,10 @@ class Component extends DCLogic {
       editing: null, form: null, formErr: "", confirmDel: null, flash: "", splash: "done", authed: true, auth: {},
       clients: clone(SAMPLES).map(normalize), personal: [], files: { folders: [], items: clone(SAMPLE_FILES) }, profile: Object.assign({}, DEFAULT_PROFILE) };
     const desk = (st.clients.slice().sort((a, b) => b.tasks.length - a.tasks.length)[0] || {}).key;
-    const fresh = () => { st.clients = []; st.files = { folders: [], items: [] }; st.profile = newbie; };
+    st.mydesk = { notes: "Raise rates for new clients in January.\nAsk Ben for a testimonial.", goals: [{ id: "g1", text: "Finish my Canva course", done: false }, { id: "g2", text: "Update my portfolio", done: true }],
+      tasks: [{ id: "m1", title: "Renew my VA certification", pri: "High", status: "todo", tag: "Business", dueAt: Date.now() + 2 * DAY }, { id: "m2", title: "Send my own invoice reminders", pri: "Med", status: "doing", tag: "Admin" },
+        { id: "m3", title: "Book dentist", pri: "Low", status: "todo", tag: "Health", dueAt: Date.now() - DAY }, { id: "m4", title: "Back up my files", pri: "Med", status: "done", tag: "Admin" }] };
+    const fresh = () => { st.clients = []; st.files = { folders: [], items: [] }; st.profile = newbie; st.mydesk = MD0(); };
     const d0 = manilaDay(Date.now());
     st.clients.forEach((c, i) => { c.timeLogs = [{ id: "d1" + i, start: d0 - DAY + (6 + i) * 3600000, end: d0 - DAY + (9 + i) * 3600000, note: "Inbox, calendar and follow-ups" }, { id: "d2" + i, start: d0 + 6 * 3600000, end: d0 + 7.5 * 3600000, note: "Timer" }]; });
     const titles = [["Weekly leadership sync", "Investor call", "1:1 with Head of Product"], ["Supplier call", "Ops stand-up", "Showroom walkthrough"], ["Guest prep call", "Sponsor check-in", "Recording"]];
@@ -1978,6 +2061,7 @@ class Component extends DCLogic {
       case "calendar": st.view = "cal"; break;
       case "files": st.view = "files"; break;
       case "profile": st.view = "profile"; break;
+      case "mydesk": st.view = "mine"; break;
       default: break;
     }
     return st;
@@ -2014,11 +2098,11 @@ class Component extends DCLogic {
         m[STORE] = meta.sample ? clone(SAMPLES) : [];
         m[FSTORE] = { folders: [], items: meta.sample ? clone(SAMPLE_FILES) : [] };
         m[PRSTORE] = Object.assign({}, DEFAULT_PROFILE, { name: meta.name || "", headline: "Virtual Assistant", location: "", portfolio: "", email: user.email || "" });
-        m[PSTORE] = [];
+        m[PSTORE] = []; m[MSTORE] = MD0();
         this.pend = Object.assign({}, m); this.flushCloud();
       }
       const f0 = m[FSTORE];
-      this.setState({ clients: (Array.isArray(m[STORE]) ? m[STORE] : []).map(normalize), personal: Array.isArray(m[PSTORE]) ? m[PSTORE] : [],
+      this.setState({ clients: (Array.isArray(m[STORE]) ? m[STORE] : []).map(normalize), personal: Array.isArray(m[PSTORE]) ? m[PSTORE] : [], mydesk: Object.assign(MD0(), m[MSTORE] || {}),
         files: f0 && Array.isArray(f0.items) ? f0 : { folders: [], items: [] }, profile: Object.assign({}, DEFAULT_PROFILE, m[PRSTORE] || {}),
         authed: true, cloudChecking: false, cloudEmail: user.email || "", auth: {}, authBusy: false, authErr: "", authInfo: "", recovery: false,
         view: fresh ? "personalize" : "day", firstRun: fresh, sync: "saved" });
@@ -2055,9 +2139,9 @@ class Component extends DCLogic {
     if (!Array.isArray(clients)) clients = [];
     const files0 = this.readJSON(this.k(FSTORE), null);
     const profile = Object.assign({}, DEFAULT_PROFILE, this.readJSON(this.k(PRSTORE), {}) || {});
-    return { clients: clients.map(normalize), personal: this.readJSON(this.k(PSTORE), []) || [], files: files0 && Array.isArray(files0.items) ? files0 : { folders: [], items: [] }, profile: profile, authed: true };
+    return { clients: clients.map(normalize), personal: this.readJSON(this.k(PSTORE), []) || [], mydesk: Object.assign(MD0(), this.readJSON(this.k(MSTORE), {}) || {}), files: files0 && Array.isArray(files0.items) ? files0 : { folders: [], items: [] }, profile: profile, authed: true };
   }
-  emptyData() { this.uid = null; return { clients: [], personal: [], files: { folders: [], items: [] }, profile: Object.assign({}, DEFAULT_PROFILE), authed: false }; }
+  emptyData() { this.uid = null; return { clients: [], personal: [], mydesk: MD0(), files: { folders: [], items: [] }, profile: Object.assign({}, DEFAULT_PROFILE), authed: false }; }
   applyTheme() {
     const pr = (this.state && this.state.profile) || {};
     const th = THEMES[pr.theme] || THEMES["Mocha Rose"], fo = FONTS[pr.font] || FONTS.Bold;
@@ -2717,6 +2801,11 @@ class Component extends DCLogic {
       accMe: this.accountsBlock(pr.accounts || [], (list) => this.saveProfile(Object.assign({}, Object.assign({}, DEFAULT_PROFILE, this.state.profile || {}), { accounts: list })), "me", t)
     };
   }
+  saveMine(patch) {
+    const md = Object.assign(MD0(), this.state.mydesk || {}, patch);
+    this.persist(MSTORE, md);
+    this.setState({ mydesk: md });
+  }
   savePersonal(list) {
     this.persist(PSTORE, list);
     this.setState({ personal: list });
@@ -2922,6 +3011,42 @@ class Component extends DCLogic {
     reader.readAsText(file);
   }
 
+  mineVals(t) {
+    const s = this.state, md = Object.assign(MD0(), s.mydesk || {}), f = Object.assign({ title: "", due: "", pri: "Med", tag: "", goal: "" }, s.mdf || {});
+    const on = {}; ["title", "due", "pri", "tag", "goal"].forEach((k) => { on[k] = (e) => { const v = e.target.value; this.setState((st) => ({ mdf: Object.assign({}, st.mdf, { [k]: v }), mdErr: "" })); }; });
+    const tasks = md.tasks || [], ORDER = ["todo", "doing", "done"], NAMES = { todo: "To do", doing: "Doing", done: "Done" }, PRI = { High: 0, Med: 1, Low: 2 };
+    const setTasks = (list) => this.saveMine({ tasks: list });
+    const today0 = manilaDay(t);
+    const card = (x) => { const i = ORDER.indexOf(x.status || "todo"), late = x.dueAt && x.status !== "done" && manilaDay(x.dueAt) < today0, pd = x.dueAt ? this.parts(YOU_TZ, x.dueAt) : null;
+      return { title: x.title, done: x.status === "done", strike: x.status === "done" ? "line-through" : "none", fg: x.status === "done" ? "var(--faint2, #7D6A62)" : "var(--ink, #3A2824)",
+        pri: x.pri || "Med", priBg: x.pri === "High" ? "var(--accent, #6E2232)" : "var(--soft, #F1E9E2)", priFg: x.pri === "High" ? "var(--card, #FFFCF9)" : "var(--muted, #5A4741)",
+        tag: x.tag || "", hasTag: !!x.tag, due: pd ? (late ? "Overdue · " : manilaDay(x.dueAt) === today0 ? "Today · " : "Due ") + pd.wd + " " + pd.day + " " + pd.mon : "",
+        dueFg: late ? "var(--accent, #6E2232)" : "var(--muted2, #6B5750)", canBack: i > 0, canFwd: i < 2, fwdLabel: "Move to " + NAMES[ORDER[Math.min(2, i + 1)]],
+        back: () => setTasks(tasks.map((y) => y.id === x.id ? Object.assign({}, y, { status: ORDER[Math.max(0, i - 1)] }) : y)),
+        fwd: () => setTasks(tasks.map((y) => y.id === x.id ? Object.assign({}, y, { status: ORDER[Math.min(2, i + 1)], doneAt: i + 1 === 2 ? Date.now() : y.doneAt }) : y)),
+        toggle: () => setTasks(tasks.map((y) => y.id === x.id ? Object.assign({}, y, { status: y.status === "done" ? "todo" : "done", doneAt: Date.now() }) : y)),
+        remove: () => setTasks(tasks.filter((y) => y.id !== x.id)) }; };
+    const cols = ORDER.map((st) => { let list = tasks.filter((x) => (x.status || "todo") === st);
+      list = st === "done" ? list.sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 12) : list.sort((a, b) => (PRI[a.pri] ?? 1) - (PRI[b.pri] ?? 1) || (a.dueAt || 9e15) - (b.dueAt || 9e15));
+      return { label: NAMES[st], count: tasks.filter((x) => (x.status || "todo") === st).length, items: list.map(card), empty: !list.length, canClear: st === "done" && list.length > 0,
+        emptyText: st === "todo" ? "Add your first personal to-do above." : st === "doing" ? "Move something here when you start it." : "Finished things land here." }; });
+    const open = tasks.filter((x) => x.status !== "done").length, late = tasks.filter((x) => x.status !== "done" && x.dueAt && manilaDay(x.dueAt) < today0).length;
+    const goals = md.goals || [];
+    return { f: f, on: on, cols: cols, opts: !!s.mdOpts, optsClosed: !s.mdOpts, showOpts: () => this.setState({ mdOpts: true }),
+      summary: open + " open" + (late ? " · " + late + " overdue" : "") + " · " + tasks.filter((x) => x.status === "done").length + " done",
+      hasErr: !!s.mdErr, err: s.mdErr || "",
+      add: (e) => { if (e && e.preventDefault) e.preventDefault(); const ti = (f.title || "").trim(); if (!ti) { this.setState({ mdErr: "Type a to-do first." }); return; }
+        const task = { id: "m" + Date.now(), title: ti, pri: f.pri || "Med", status: "todo", tag: (f.tag || "").trim() };
+        if (f.due) task.dueAt = parseManila(f.due + "T17:00");
+        setTasks(tasks.concat([task])); this.setState({ mdf: Object.assign({}, f, { title: "", due: "", tag: "" }), mdErr: "" }); },
+      clearDone: () => setTasks(tasks.filter((x) => x.status !== "done")),
+      goals: goals.map((g) => ({ text: g.text, done: !!g.done, strike: g.done ? "line-through" : "none",
+        toggle: () => this.saveMine({ goals: goals.map((y) => y.id === g.id ? Object.assign({}, y, { done: !y.done }) : y) }),
+        remove: () => this.saveMine({ goals: goals.filter((y) => y.id !== g.id) }) })), noGoals: !goals.length,
+      addGoal: (e) => { if (e && e.preventDefault) e.preventDefault(); const tx = (f.goal || "").trim(); if (!tx) return;
+        this.saveMine({ goals: goals.concat([{ id: "g" + Date.now(), text: tx, done: false }]) }); this.setState({ mdf: Object.assign({}, f, { goal: "" }) }); },
+      notes: md.notes || "", onNotes: (e) => this.saveMine({ notes: e.target.value }) };
+  }
   calendarVals(clients, t, me) {
     const s = this.state, HPX = 40;
     const today0 = manilaDay(t);
@@ -2971,6 +3096,11 @@ class Component extends DCLogic {
           const b2 = { a: Math.max(0, a - 9), b: Math.max(0, a - 9) + 18, z: 4, left: "30px", right: "4px", bg: "var(--card, #FFFCF9)", fg: c.color, border: "2px solid " + c.color, label: "Due · " + tk.title, sub: "", weight: "700" };
           b2.top = Math.round(b2.a / 60 * HPX); b2.h = 20; blocks.push(b2);
         });
+      });
+      ((s.mydesk || {}).tasks || []).forEach((x) => {
+        if (!x.dueAt || x.status === "done" || x.dueAt < d0 || x.dueAt >= d0 + DAY) return;
+        const a = Math.round((x.dueAt - d0) / 60000), b3 = { a: Math.max(0, a - 9), b: Math.max(0, a - 9) + 18, z: 4, left: "30px", right: "4px", bg: "var(--card, #FFFCF9)", fg: "var(--ink, #3A2824)", border: "2px dashed #3A2824", label: "My to-do · " + x.title, sub: "", weight: "700" };
+        b3.top = Math.round(b3.a / 60 * HPX); b3.h = 20; blocks.push(b3);
       });
       // free time
       busy.sort((x, y) => x[0] - y[0]);
@@ -3039,7 +3169,7 @@ class Component extends DCLogic {
     const nowMin = me.h * 60 + me.m;
     const cur = clients.find((e) => (me.h + me.m / 60 >= e.start && me.h + me.m / 60 < e.end) || (e.end > 24 && me.h + me.m / 60 + 24 < e.end)) || null;
     let view = s.view || "day";
-    if (view !== "day" && view !== "setup" && view !== "cal" && view !== "files" && view !== "profile" && view !== "personalize" && !clients.find((c) => c.key === view)) view = "day";
+    if (view !== "day" && view !== "mine" && view !== "setup" && view !== "cal" && view !== "files" && view !== "profile" && view !== "personalize" && !clients.find((c) => c.key === view)) view = "day";
     const dur = (m) => { const h = Math.floor(m / 60), mm = m % 60; return h ? h + "h " + mm + "m" : mm + "m"; };
     const untilStart = (e) => { let d = e.start * 60 - nowMin; if (d <= 0) d += 1440; return d; };
     const youOff = this.offset(YOU_TZ, t);
@@ -3054,7 +3184,7 @@ class Component extends DCLogic {
         hasPhoto: !!x.photo, photo: x.photo || "", showDot: !x.photo, color: x.color, chipBg: sel ? "var(--card, #FFFCF9)" : "var(--soft, #F1E9E2)",
         current: sel ? "page" : "false", rowBg: sel ? x.color : "transparent", rowFg: sel ? "var(--card, #FFFCF9)" : "var(--ink, #3A2824)", sub: x.sub || "", hasSub: !!x.sub };
     };
-    const meTabs = [{ key: "profile", label: (prof.name || "Me").split(" ")[0] || "Me", color: "var(--accent, #6E2232)", photo: prof.photo }, { key: "day", label: "My Day", color: "var(--ink, #3A2824)" },
+    const meTabs = [{ key: "profile", label: (prof.name || "Me").split(" ")[0] || "Me", color: "var(--accent, #6E2232)", photo: prof.photo }, { key: "day", label: "My Day", color: "var(--ink, #3A2824)" }, { key: "mine", label: "My desk", color: "var(--accent2, #8C4A4F)" },
       { key: "cal", label: "Calendar", color: "var(--muted, #5A4741)" }, { key: "files", label: "Files", color: "var(--accent2, #8C4A4F)" }, { key: "personalize", label: "Personalize", color: "var(--accent, #6E2232)" }].map(mkTab);
     const clientTabs = clients.map((e) => { const pe = this.parts(e.tz, t); return mkTab({ key: e.key, label: e.first + " · " + e.company, color: e.color, photo: (e.profile || {}).photo || "", sub: this.t12(pe.h, pe.m) + " " + this.tzName(e.tz, t) + " · shift " + this.shiftLabel(e) }); });
     const manageSel = view === "setup";
@@ -3342,7 +3472,7 @@ class Component extends DCLogic {
       splashLine: (() => { const n = ((s.profile || {}).name || "").split(" ")[0]; const g = me.h < 12 ? "Good morning" : me.h < 18 ? "Good afternoon" : "Good evening"; return g + (n ? ", " + n : "") + " — getting your desks ready…"; })(),
       menuOpen: !!s.menuOpen, menuExpanded: s.menuOpen ? "true" : "false", openMenu: () => this.setState({ menuOpen: true }), closeMenu: () => this.setState({ menuOpen: false }),
       menuFooter: "Manila · " + me.wd + " " + me.day + " " + me.mon + " · " + this.t12(me.h, me.m),
-      crumb: (() => { const m = { day: "My Day", cal: "Calendar", files: "Files", profile: "My profile", setup: "Manage clients", personalize: "Personalize" }; if (m[view]) return m[view]; const c = clients.find((x) => x.key === view); return c ? c.first + " · " + c.company : "My Day"; })(),
+      crumb: (() => { const m = { day: "My Day", mine: "My desk", cal: "Calendar", files: "Files", profile: "My profile", setup: "Manage clients", personalize: "Personalize" }; if (m[view]) return m[view]; const c = clients.find((x) => x.key === view); return c ? c.first + " · " + c.company : "My Day"; })(),
       crumbColor: (() => { const c = clients.find((x) => x.key === view); return c ? c.color : "var(--accent2, #8C4A4F)"; })(),
       clocksOpen: !!s.clocksOpen, clocksExpanded: s.clocksOpen ? "true" : "false", clocksToggleLabel: s.clocksOpen ? "Hide clock details" : "Show clock details",
       clocksChevron: s.clocksOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6", toggleClocks: () => this.setState({ clocksOpen: !s.clocksOpen }), strip, across, shifts, hours,
@@ -3353,7 +3483,7 @@ class Component extends DCLogic {
       deskWork: (s.deskTab || "work") === "work", deskProfile: s.deskTab === "profile",
       deskTabs: [["work", "To-dos & work"], ["profile", ex ? ex.first + "’s profile" : "Profile"]].map((d) => { const on = (s.deskTab || "work") === d[0]; const col = ex ? ex.color : "var(--ink, #3A2824)";
         return { label: d[1], pressed: on ? "true" : "false", bg: on ? col : "var(--card, #FFFCF9)", fg: on ? "var(--card, #FFFCF9)" : "var(--ink, #3A2824)", border: on ? col : "var(--line2, #D8C7BB)", pick: () => this.setState({ deskTab: d[0] }) }; }),
-      isDay: view === "day", isDesk: !!ex, isSetup: view === "setup", isCal: view === "cal", isFiles: view === "files", isProfile: view === "profile",
+      isDay: view === "day", isMine: view === "mine", isDesk: !!ex, isSetup: view === "setup", isCal: view === "cal", isFiles: view === "files", isProfile: view === "profile",
       ...this.profileVals(clients, t),
       ...this.filesVals(clients, t),
       ...this.calendarVals(clients, t, me),
@@ -3373,6 +3503,11 @@ class Component extends DCLogic {
           rateNote: rate > 0 ? "" : "Add a rate in their profile to see earnings",
           logs: (ex.timeLogs || []).slice(-4).reverse().map((l) => ({ when: fmtWhen(l), note: l.note || "", dur: fmtHM(l.end - l.start), remove: () => this.updateClient(ex.key, (c) => { c.timeLogs = (c.timeLogs || []).filter((x) => x.id !== l.id); }) })),
           addManual: (e) => { if (e && e.preventDefault) e.preventDefault(); this.timerManual(ex.key); }, err: !!s.timeErr, errText: s.timeErr || "" }; })(),
+      md: this.mineVals(t), mdDay: (() => { const md = s.mydesk || MD0(), open = (md.tasks || []).filter((x) => x.status !== "done")
+          .sort((a, b) => (a.dueAt || 9e15) - (b.dueAt || 9e15) || ({ High: 0, Med: 1, Low: 2 }[a.pri] ?? 1) - ({ High: 0, Med: 1, Low: 2 }[b.pri] ?? 1));
+        return { count: open.length + " open", empty: !open.length, open: () => this.pick("mine"),
+          items: open.slice(0, 3).map((x) => ({ title: x.title, due: x.dueAt ? (manilaDay(x.dueAt) < manilaDay(t) ? "Overdue" : manilaDay(x.dueAt) === manilaDay(t) ? "Today" : "") : "", dueFg: x.dueAt && manilaDay(x.dueAt) < manilaDay(t) ? "var(--accent, #6E2232)" : "var(--muted2, #6B5750)",
+            toggle: () => this.saveMine({ tasks: (md.tasks || []).map((y) => y.id === x.id ? Object.assign({}, y, { status: "done", doneAt: Date.now() }) : y) }) })) }; })(),
       wrap: !!s.wrap, wrapCta: s.wrap ? "Hide wrap" : "End-of-shift wrap", toggleWrap: () => this.setState({ wrap: !s.wrap, copied: false }),
       nextHasNote: nextNoteData.has && !nextNoteData.editing, nextNote: nextNoteData.text, nextNoteEditing: nextNoteData.editing, nextNoteLabel: nextNoteData.label,
       openNextNote: nextNoteData.open, saveNextNote: nextNoteData.save, cancelNote: () => this.setState({ noteEdit: null }),
