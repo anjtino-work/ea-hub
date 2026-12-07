@@ -1422,8 +1422,8 @@ button:focus-visible{outline:2px solid var(--ink, #3A2824);outline-offset:2px}
             <div style="display: flex; flex-direction: column; gap: 4px"><label for="f-first" style="font-weight: 600; font-size: 13px">First name *</label><input id="f-first" value="{{form.first}}" onChange="{{on.first}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; font-size: 15px; box-sizing: border-box; width: 100%"></div>
             <div style="display: flex; flex-direction: column; gap: 4px"><label for="f-company" style="font-weight: 600; font-size: 13px">Company *</label><input id="f-company" value="{{form.company}}" onChange="{{on.company}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; font-size: 15px; box-sizing: border-box; width: 100%"></div>
             <div style="display: flex; flex-direction: column; gap: 4px"><label for="f-tz" style="font-weight: 600; font-size: 13px">Their time zone</label><x-select id="f-tz" value="{{form.tz}}" onChange="{{on.tz}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; font-size: 15px; box-sizing: border-box; width: 100%"><sc-for list="{{tzOptions}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}">{{o.label}}</option></sc-for></x-select></div>
-            <div style="display: flex; flex-direction: column; gap: 4px"><label for="f-start" style="font-weight: 600; font-size: 13px">Your shift starts (Manila)</label><x-select id="f-start" value="{{form.start}}" onChange="{{on.start}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; font-size: 15px; box-sizing: border-box; width: 100%"><sc-for list="{{startOptions}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}">{{o.label}}</option></sc-for></x-select></div>
-            <div style="display: flex; flex-direction: column; gap: 4px"><label for="f-end" style="font-weight: 600; font-size: 13px">Your shift ends (Manila)</label><x-select id="f-end" value="{{form.end}}" onChange="{{on.end}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; font-size: 15px; box-sizing: border-box; width: 100%"><sc-for list="{{endOptions}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}">{{o.label}}</option></sc-for></x-select></div>
+            <div style="display: flex; flex-direction: column; gap: 4px"><label for="f-start" style="font-weight: 600; font-size: 13px">Shift starts (their time)</label><x-select id="f-start" value="{{form.start}}" onChange="{{on.start}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; font-size: 15px; box-sizing: border-box; width: 100%"><sc-for list="{{startOptions}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}">{{o.label}}</option></sc-for></x-select></div>
+            <div style="display: flex; flex-direction: column; gap: 4px"><label for="f-end" style="font-weight: 600; font-size: 13px">Shift ends (their time)</label><x-select id="f-end" value="{{form.end}}" onChange="{{on.end}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2, #D8C7BB); border-radius: 10px; background: var(--card, #FFFCF9); color: var(--ink, #3A2824); font: inherit; font-size: 15px; box-sizing: border-box; width: 100%"><sc-for list="{{endOptions}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}">{{o.label}}</option></sc-for></x-select></div>
           </div>
           <div style="background: var(--soft, #F1E9E2); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
             <span style="font-weight: 600">{{shiftPreview}}</span>
@@ -1797,7 +1797,7 @@ const PREP = ["Agenda needed", "Brief needed", "Prep ready", "Notes to send", "D
 const parseLocal = (str) => { const m = /(\d+):(\d+)\s*(am|pm)/i.exec(str || ""); if (!m) return 540; let h = parseInt(m[1], 10) % 12; if (m[3].toLowerCase() === "pm") h += 12; return h * 60 + parseInt(m[2], 10); };
 // --- Client calendars (.ics) -------------------------------------------
 const tzOffMs = (tz, ts) => { try { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
-  .formatToParts(new Date(ts)).forEach((x) => { p[x.type] = x.value; }); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - ts; } catch (e) { return 0; } };
+  .formatToParts(new Date(ts)).forEach((x) => { p[x.type] = x.value; }); return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - ts) / 60000) * 60000; } catch (e) { return 0; } };
 const wallToUtc = (y, mo, d, h, mi, tz) => { const g = Date.UTC(y, mo, d, h, mi); if (!tz) return g; const o1 = tzOffMs(tz, g - tzOffMs(tz, g)); return g - o1; };
 const icsDate = (v, tz) => { const m = /(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/.exec(v || ""); if (!m) return null;
   if (!m[4]) return { allDay: true, t: Date.UTC(+m[1], +m[2] - 1, +m[3]) };
@@ -1848,6 +1848,12 @@ const parseICS = (text, fallbackTz, from, to) => {
 // Only the events that overlap your shift for that client (Manila time, weekdays).
 const inShift = (c, ev) => { const d0 = manilaDay(ev.start), dow = (new Date(d0 + MNL).getUTCDay() + 6) % 7; if (dow > 4) return false;
   const a = d0 + c.start * 3600000, b = d0 + c.end * 3600000; return ev.end > a && ev.start < b; };
+// Shifts are set in the CLIENT's time zone; each day we work out what that is in Manila, so daylight saving is handled.
+const offH = (tz, t) => tzOffMs(tz, t) / 3600000;
+const toManilaH = (h, tz, t) => (((h - offH(tz, t) + 8) % 24) + 24) % 24;
+const toLocalH = (h, tz, t) => (((h - 8 + offH(tz, t)) % 24) + 24) % 24;
+const shiftDur = (s, e) => ((e - s + 24) % 24) || 24;
+const manilaShift = (c, t) => { if (!c.local) return { start: c.start, end: c.end }; const st = toManilaH(c.local.start, c.tz, t); return { start: st, end: st + shiftDur(c.local.start, c.local.end) }; };
 const trackedMs = (c, a, b, now) => (c.timeLogs || []).reduce((sum, l) => sum + Math.max(0, Math.min(l.end, b) - Math.max(l.start, a)), 0)
   + (c.timer ? Math.max(0, Math.min(now, b) - Math.max(c.timer.start, a)) : 0);
 const fmtClock = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); return Math.floor(t / 3600) + ":" + String(Math.floor(t / 60) % 60).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
@@ -2747,7 +2753,7 @@ class Component extends DCLogic {
     if (this.props.clock24) return String(h).padStart(2, "0");
     return h === 0 ? "12a" : h < 12 ? h + "a" : h === 12 ? "12p" : (h - 12) + "p";
   }
-  shiftLabel(c) { return this.t12(c.start, 0) + "–" + this.t12(c.end, 0); }
+  shiftLabel(c) { const f = (h) => this.t12(Math.floor(h) % 24, Math.round((h % 1) * 60)); return f(c.start) + "–" + f(c.end); }
   fullName(c) { return c.first + (c.last ? " " + c.last : ""); }
 
   pick(view) { this.setState({ menuOpen: false, view: view, adds: {}, wrap: false, copied: false, flash: "", df: { taskPri: "Med" }, deskTab: "work", cpEdit: null }); }
@@ -2824,7 +2830,7 @@ class Component extends DCLogic {
   startEdit(c) {
     this.setState({ view: "setup", editing: c.key, formErr: "", moreOpen: undefined, flash: "", confirmDel: null,
       form: { first: c.first, last: c.last || "", role: c.role || "", company: c.company, industry: c.industry, city: c.city || "", tz: c.tz,
-        start: String(c.start), end: String(c.end), color: c.baseColor || c.color, sendAs: c.sendAs || "", signoff: c.signoff || "", spelling: c.spelling || "US",
+        start: String(c.local ? c.local.start : Math.round(toLocalH(c.start, c.tz, Date.now()))), end: String(c.local ? c.local.end : Math.round(toLocalH(c.end % 24, c.tz, Date.now())) % 24 || 24), color: c.baseColor || c.color, sendAs: c.sendAs || "", signoff: c.signoff || "", spelling: c.spelling || "US",
         rulesText: (c.rules || []).join("\n"), prefsText: (c.prefs || []).join("\n"), rulesDoc: c.rulesDoc || "", calendar: c.calendar || "", vips: c.vips || "", sops: clone(c.sops || []), sopTitle: "", sopLink: "" }, showTemplate: false, docMsg: null });
   }
   addSop() {
@@ -2836,12 +2842,13 @@ class Component extends DCLogic {
     const s = this.state, f = s.form;
     if (!f) return;
     if (!f.first.trim() || !f.company.trim()) { this.setState({ formErr: "First name and company are required." }); return; }
-    const start = parseInt(f.start, 10), end = parseInt(f.end, 10);
-    if (end <= start) { this.setState({ formErr: "Your shift has to end after it starts. Split a shift that crosses midnight into two clients’ hours." }); return; }
+    const ls = parseInt(f.start, 10), le = parseInt(f.end, 10);
+    if (ls === le) { this.setState({ formErr: "Your shift has to end at a different time than it starts." }); return; }
+    const ms = manilaShift({ local: { start: ls, end: le }, tz: f.tz }, Date.now()), start = ms.start, end = ms.end;
     const pal = PALETTE.find((p) => p.color === f.color) || PALETTE[0];
     const lines = (x) => x.split("\n").map((l) => l.trim()).filter(Boolean);
     const profile = { first: f.first.trim(), last: f.last.trim(), role: f.role.trim(), company: f.company.trim(), industry: f.industry.trim() || "General", city: f.city.trim(),
-      tz: f.tz, start: start, end: end, color: pal.color, tint: pal.tint, sendAs: f.sendAs.trim(), signoff: f.signoff.trim(), spelling: f.spelling,
+      tz: f.tz, start: start, end: end, local: { start: ls, end: le }, color: pal.color, tint: pal.tint, sendAs: f.sendAs.trim(), signoff: f.signoff.trim(), spelling: f.spelling,
       rules: lines(f.rulesText), prefs: lines(f.prefsText), rulesDoc: f.rulesDoc || "", calendar: (f.calendar || "").trim(), vips: f.vips.trim(), sops: f.sops };
     let list, key;
     if (s.editing === "new") {
@@ -2931,7 +2938,8 @@ class Component extends DCLogic {
       const blocks = [], busy = [];
       const add = (b) => { b.top = Math.round(b.a / 60 * HPX); b.h = Math.max(18, Math.round((b.b - b.a) / 60 * HPX) - 2); blocks.push(b); };
       if (dow < 5) clients.forEach((c) => {
-        const a = c.start * 60, b = c.end * 60; busy.push([a, b]);
+        const a = Math.round(c.start * 60), b = Math.min(1440, Math.round(c.end * 60)); busy.push([a, b]);
+        if (c.end > 24) { const w = Math.round((c.end - 24) * 60); busy.push([0, w]); add({ a: 0, b: w, z: 1, left: "2px", right: "2px", bg: c.tint, fg: c.color, border: "1px solid " + c.color, label: c.first + " · shift (cont.)", sub: fmtR(0, w), weight: "700" }); }
         add({ a: a, b: b, z: 1, left: "2px", right: "2px", bg: c.tint, fg: c.color, border: "1px solid " + c.color, label: c.first + " · shift", sub: fmtR(a, b), weight: "700" });
       });
       personal.forEach((p) => {
@@ -3025,10 +3033,11 @@ class Component extends DCLogic {
     const done = s.done || {};
     CUR_THEME = ((s.profile || {}).theme) || "Mocha Rose";
     const clients = (s.clients || []).slice().sort((a, b) => a.start - b.start)
-      .map((c) => THEME_PAL[CUR_THEME] ? Object.assign({}, c, { baseColor: c.color, color: tc(c.color), tint: tt(c.color, c.tint) }) : c);
+      .map((c) => Object.assign({}, c, manilaShift(c, t), THEME_PAL[CUR_THEME] ? { baseColor: c.color, color: tc(c.color), tint: tt(c.color, c.tint) } : {}))
+      .sort((a, b) => a.start - b.start);
     const me = this.parts(YOU_TZ, t);
     const nowMin = me.h * 60 + me.m;
-    const cur = clients.find((e) => me.h >= e.start && me.h < e.end) || null;
+    const cur = clients.find((e) => (me.h + me.m / 60 >= e.start && me.h + me.m / 60 < e.end) || (e.end > 24 && me.h + me.m / 60 + 24 < e.end)) || null;
     let view = s.view || "day";
     if (view !== "day" && view !== "setup" && view !== "cal" && view !== "files" && view !== "profile" && view !== "personalize" && !clients.find((c) => c.key === view)) view = "day";
     const dur = (m) => { const h = Math.floor(m / 60), mm = m % 60; return h ? h + "h " + mm + "m" : mm + "m"; };
@@ -3289,13 +3298,13 @@ class Component extends DCLogic {
     FIELDS.forEach((k) => { on[k] = (e) => { const v = e.target.value; this.setForm({ [k]: v }); }; });
     let shiftPreview = "", shiftWarn = false, shiftWarnText = "", packPreview = "", formSops = [], swatches = [];
     if (f) {
-      const fs = parseInt(f.start, 10), fe = parseInt(f.end, 10);
-      const p1 = this.parts(f.tz, base + (fs - me.h) * 3600000), p2 = this.parts(f.tz, base + (fe - me.h) * 3600000);
-      const place = (f.city || "").split(",")[0] || "their time";
-      shiftPreview = fe > fs ? "Your " + this.t12(fs, 0) + "–" + this.t12(fe, 0) + " in Manila is " + this.t12(p1.h, p1.m) + "–" + this.t12(p2.h, p2.m) + " " + this.tzName(f.tz, t) + " in " + place + " (" + (fe - fs) + " h a day)."
-        : "Pick an end time after the start time.";
+      const ls = parseInt(f.start, 10), le = parseInt(f.end, 10), ms = manilaShift({ local: { start: ls, end: le }, tz: f.tz }, t);
+      const fs = ms.start, fe = ms.end, hm = (h) => this.t12(Math.floor(h) % 24, Math.round((h % 1) * 60));
+      const place = (f.city || "").split(",")[0] || "their city";
+      shiftPreview = ls !== le ? this.t12(ls, 0) + "–" + this.t12(le % 24, 0) + " " + this.tzName(f.tz, t) + " in " + place + " is " + hm(fs) + "–" + hm(fe) + " for you in Manila right now (" + shiftDur(ls, le) + " h a day). If their clocks change for daylight saving, your Manila hours update on their own."
+        : "Pick an end time that’s different from the start time.";
       const warns = [];
-      if (fe > fs && (p1.h < 7 || p1.h >= 21)) warns.push("Heads up: that starts during their night.");
+      if (ls !== le && (ls < 6 || ls >= 21)) warns.push("Heads up: that starts during their night.");
       clients.forEach((c) => { if (c.key !== s.editing && fs < c.end && c.start < fe) warns.push("Overlaps " + c.first + "’s shift (" + this.shiftLabel(c) + ")."); });
       shiftWarn = warns.length > 0; shiftWarnText = warns.join(" ");
       const pk = packFor(f.industry);
